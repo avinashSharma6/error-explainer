@@ -1,0 +1,154 @@
+/* GENERAL */
+body {
+  background: #f3f4f6;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.container {
+  max-width: 1100px;
+}
+
+/* HEADER */
+.header-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.header-left {
+  max-width: 600px;
+}
+
+.header-right {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.project-title {
+  font-size: 42px;
+  font-weight: 700;
+}
+
+.project-desc {
+  color: #6b7280;
+  font-size: 17px; /* increased size */
+}
+
+/* STATS */
+.stats-box {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 14px;
+}
+
+.stats-box p {
+  margin: 0;
+}
+
+.stats-box b {
+  font-size: 18px;
+}
+
+/* CARDS */
+.card {
+  border-radius: 12px;
+  border: none;
+}
+
+/* INPUTS */
+textarea,
+input {
+  border-radius: 8px !important;
+}
+
+/* BUTTONS */
+button {
+  border-radius: 8px !important;
+}
+
+/* CODE BLOCKS */
+pre {
+  background: #111827;
+  color: #e5e7eb;
+  padding: 12px;
+  border-radius: 6px;
+  overflow: auto;
+}
+
+/* LISTS */
+.list-group-item {
+  cursor: pointer;
+}
+
+.list-group-item:hover {
+  background: #f1f5f9;
+}
+
+/* SCROLLABLE LISTS */
+.scroll-list {
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+/* RESULT */
+#resultSection {
+  margin-top: 10px;
+}
+
+/* CLEAR BUTTON ADJUSTMENTS */
+#clearRecentBtn {
+  transition: 0.2s;
+}
+
+/* DARK MODE */
+.dark {
+  background: #0f172a;
+  color: white;
+}
+
+.dark .header-box {
+  background: #1e293b;
+}
+
+.dark .project-desc {
+  color: #cbd5f5;
+}
+
+.dark .card {
+  background: #1e293b;
+  color: white;
+}
+
+.dark textarea,
+.dark input {
+  background: #334155;
+  color: white;
+  border: none;
+}
+
+.dark .list-group-item {
+  background: #1e293b;
+  color: white;
+  border-color: #334155;
+}
+
+.dark .list-group-item:hover {
+  background: #334155;
+}
+
+.dark pre {
+  background: #020617;
+}
+
+/* CLEAR BUTTON DARK MODE COMPAT */
+.dark #clearRecentBtn {
+  color: white;
+  border-color: #cbd5f5;
+}

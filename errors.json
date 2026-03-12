@@ -1,0 +1,1426 @@
+{
+"python":[
+
+
+{
+"error":"RuntimeError",
+"meaning":"A generic error that occurs during program execution when Python does not have a more specific error type to report.",
+"example":"raise RuntimeError('unexpected problem')",
+"causes":[
+"Unexpected logic failures during runtime",
+"Incorrect state changes in program execution",
+"Improper use of libraries or APIs",
+"Custom code raising runtime exceptions intentionally"
+],
+"fixes":[
+"Review program logic leading to the exception",
+"Use debugging tools to inspect program state",
+"Check documentation of libraries used",
+"Add proper error handling using try-except blocks"
+],
+"keywords":["runtimeerror"],
+"patterns":["runtimeerror"]
+},
+
+{
+"error":"AssertionError",
+"meaning":"Occurs when an assert statement fails because its condition evaluates to False.",
+"example":"assert x > 0",
+"causes":[
+"Program logic violating assumptions",
+"Invalid input data",
+"Incorrect conditions inside assert statements"
+],
+"fixes":[
+"Verify conditions used in assert statements",
+"Ensure input data meets expected constraints",
+"Replace assertions with proper error handling when necessary"
+],
+"keywords":["assertionerror"],
+"patterns":["assertionerror"]
+},
+
+{
+"error":"EOFError",
+"meaning":"Occurs when Python's input() function reaches the end of file without reading any data.",
+"example":"input()",
+"causes":[
+"No input provided to program",
+"Input stream closed unexpectedly",
+"Running program in environment without stdin"
+],
+"fixes":[
+"Provide input when prompted",
+"Check input source configuration",
+"Handle input errors with try-except"
+],
+"keywords":["eoferror"],
+"patterns":["eoferror"]
+},
+
+{
+"error":"UnboundLocalError",
+"meaning":"Occurs when a local variable is referenced before it has been assigned a value within a function.",
+"example":"def func():\n    print(x)\n    x = 5",
+"causes":[
+"Using a variable inside a function before assigning it",
+"Python treating a variable as local due to later assignment",
+"Forgetting to declare global variables using the global keyword"
+],
+"fixes":[
+"Assign the variable before using it",
+"Declare global variables using the global keyword if needed",
+"Pass variables as function parameters instead of relying on outer scope"
+],
+"keywords":["unboundlocalerror"],
+"patterns":["unboundlocalerror","local variable referenced before assignment"]
+},
+
+{
+"error":"FloatingPointError",
+"meaning":"Raised when a floating point calculation fails due to invalid arithmetic operations.",
+"example":"import math\nmath.sqrt(-1)",
+"causes":[
+"Invalid mathematical operations",
+"Numerical instability in algorithms",
+"Incorrect floating-point calculations"
+],
+"fixes":[
+"Validate mathematical inputs",
+"Use correct numeric libraries",
+"Add safeguards for invalid math operations"
+],
+"keywords":["floatingpointerror"],
+"patterns":["floating point"]
+},
+
+{
+"error":"OverflowError",
+"meaning":"Occurs when a calculation exceeds the maximum limit for a numeric type.",
+"example":"import math\nmath.exp(1000)",
+"causes":[
+"Large exponential calculations",
+"Unbounded mathematical operations",
+"Incorrect algorithm scaling"
+],
+"fixes":[
+"Limit numeric ranges",
+"Normalize input values",
+"Use libraries supporting large numbers"
+],
+"keywords":["overflowerror"],
+"patterns":["math range error"]
+},
+
+{
+"error":"UnicodeDecodeError",
+"meaning":"Occurs when Python fails to decode bytes into text using the specified encoding.",
+"example":"bytes_data.decode('utf-8')",
+"causes":[
+"Incorrect file encoding",
+"Binary data treated as text",
+"Reading files with wrong encoding"
+],
+"fixes":[
+"Specify correct encoding when opening files",
+"Use errors='ignore' or errors='replace' if necessary",
+"Ensure source file encoding matches program expectations"
+],
+"keywords":["unicodedecodeerror"],
+"patterns":["decode"]
+},
+
+{
+"error":"UnicodeEncodeError",
+"meaning":"Occurs when Python cannot encode text into the specified encoding format.",
+"example":"'你好'.encode('ascii')",
+"causes":[
+"Unsupported characters in encoding",
+"Incorrect encoding specification",
+"Writing Unicode data into ASCII-only environments"
+],
+"fixes":[
+"Use UTF-8 encoding",
+"Ensure encoding supports characters used",
+"Handle encoding errors properly"
+],
+"keywords":["unicodeencodeerror"],
+"patterns":["encode"]
+},
+
+{
+"error":"StopIteration",
+"meaning":"Raised when an iterator has no more items to return.",
+"example":"next(iter([]))",
+"causes":[
+"Iterating past the end of a collection",
+"Manual calls to next() on empty iterators"
+],
+"fixes":[
+"Use loops like for instead of manual next() calls",
+"Catch StopIteration when manually iterating",
+"Check iterator length before accessing"
+],
+"keywords":["stopiteration"],
+"patterns":["stopiteration"]
+},
+
+{
+"error":"NotImplementedError",
+"meaning":"Raised when a method or function is declared but not implemented.",
+"example":"raise NotImplementedError",
+"causes":[
+"Abstract methods not overridden",
+"Placeholder functions left incomplete",
+"Incomplete library implementations"
+],
+"fixes":[
+"Implement the missing functionality",
+"Override abstract methods in subclasses",
+"Ensure required methods are defined"
+],
+"keywords":["notimplementederror"],
+"patterns":["notimplementederror"]
+},
+
+{
+"error":"BrokenPipeError",
+"meaning":"Occurs when writing to a pipe or socket that has already been closed.",
+"example":"pipe.write(data)",
+"causes":[
+"Network connection closed unexpectedly",
+"Writing to closed stream",
+"Process communication interruption"
+],
+"fixes":[
+"Ensure connection remains open",
+"Add error handling for network operations",
+"Retry failed operations when appropriate"
+],
+"keywords":["brokenpipeerror"],
+"patterns":["broken pipe"]
+},
+
+
+{
+"error":"SyntaxError",
+"meaning":"Python encountered code that violates syntax rules.",
+"example":"if x == 5\n    print(x)",
+"causes":["Missing colon","Unclosed brackets","Incorrect syntax"],
+"fixes":["Add missing colon","Close brackets","Review syntax"],
+"keywords":["syntaxerror","invalid syntax","unexpected indent"],
+"patterns":["invalid syntax","unexpected indent"]
+},
+
+{
+"error":"IndentationError",
+"meaning":"Python requires indentation for code blocks.",
+"example":"if True:\nprint('hello')",
+"causes":["Missing indentation","Mixing tabs and spaces"],
+"fixes":["Use consistent spaces","Indent blocks properly"],
+"keywords":["indentationerror"],
+"patterns":["expected an indented block"]
+},
+
+{
+"error":"TypeError",
+"meaning":"Operation used with incompatible data types.",
+"example":"5 + 'hello'",
+"causes":["Mixing types","Invalid operations"],
+"fixes":["Convert types","Check function arguments"],
+"keywords":["typeerror"],
+"patterns":["unsupported operand type"]
+},
+
+{
+"error":"NameError",
+"meaning":"Variable or function used before definition.",
+"example":"print(x)",
+"causes":["Misspelled variable","Undefined variable"],
+"fixes":["Define variable first","Check spelling"],
+"keywords":["nameerror"],
+"patterns":["name .* is not defined"]
+},
+
+{
+"error":"IndexError",
+"meaning":"Index outside list bounds.",
+"example":"a=[1,2]\nprint(a[5])",
+"causes":["Invalid index"],
+"fixes":["Check length"],
+"keywords":["indexerror"],
+"patterns":["list index out of range"]
+},
+
+{
+"error":"KeyError",
+"meaning":"Dictionary key not found.",
+"example":"d={'a':1}\nprint(d['b'])",
+"causes":["Missing key"],
+"fixes":["Check key","Use get()"],
+"keywords":["keyerror"],
+"patterns":["keyerror"]
+},
+
+{
+"error":"ValueError",
+"meaning":"Correct type but invalid value.",
+"example":"int('hello')",
+"causes":["Invalid value"],
+"fixes":["Validate input"],
+"keywords":["valueerror"],
+"patterns":["invalid literal"]
+},
+
+{
+"error":"AttributeError",
+"meaning":"Object lacks attribute or method.",
+"example":"5.append(1)",
+"causes":["Wrong object type"],
+"fixes":["Use correct object"],
+"keywords":["attributeerror"],
+"patterns":["has no attribute"]
+},
+
+{
+"error":"ImportError",
+"meaning":"Module cannot be imported.",
+"example":"import fake_module",
+"causes":["Module missing"],
+"fixes":["Install module"],
+"keywords":["importerror"],
+"patterns":["cannot import name"]
+},
+
+{
+"error":"ZeroDivisionError",
+"meaning":"Division by zero attempted.",
+"example":"5/0",
+"causes":["Denominator zero"],
+"fixes":["Check denominator"],
+"keywords":["zerodivisionerror"],
+"patterns":["division by zero"]
+},
+
+{
+"error":"ModuleNotFoundError",
+"meaning":"Python cannot find a module.",
+"example":"import unknownmodule",
+"causes":["Module not installed"],
+"fixes":["Install module with pip"],
+"keywords":["modulenotfounderror"],
+"patterns":["no module named"]
+},
+
+{
+"error":"RecursionError",
+"meaning":"Maximum recursion depth exceeded.",
+"example":"def f(): f()",
+"causes":["Infinite recursion"],
+"fixes":["Add base case"],
+"keywords":["recursionerror"],
+"patterns":["maximum recursion depth"]
+},
+
+{
+"error":"FileNotFoundError",
+"meaning":"File does not exist.",
+"example":"open('missing.txt')",
+"causes":["Wrong path"],
+"fixes":["Check file path"],
+"keywords":["filenotfounderror"],
+"patterns":["no such file or directory"]
+},
+
+{
+"error":"PermissionError",
+"meaning":"Program lacks permission to access resource.",
+"example":"open('/root/file')",
+"causes":["Restricted access"],
+"fixes":["Run with permission"],
+"keywords":["permissionerror"],
+"patterns":["permission denied"]
+},
+
+{
+"error":"MemoryError",
+"meaning":"Program ran out of memory.",
+"example":"a=[0]*999999999999",
+"causes":["Huge allocation"],
+"fixes":["Optimize memory"],
+"keywords":["memoryerror"],
+"patterns":["memoryerror"]
+},
+
+{
+"error":"UnicodeError",
+"meaning":"Unicode encoding issue.",
+"example":"decode error",
+"causes":["Encoding mismatch"],
+"fixes":["Use correct encoding"],
+"keywords":["unicodeerror"],
+"patterns":["unicode"]
+},
+
+{
+"error":"TimeoutError",
+"meaning":"Operation timed out.",
+"example":"network request",
+"causes":["Slow response"],
+"fixes":["Increase timeout"],
+"keywords":["timeouterror"],
+"patterns":["timeout"]
+}
+
+],
+
+"cpp":[
+
+
+{
+"error":"Undefined Reference",
+"meaning":"Occurs during the linking stage when the compiler finds a function or variable declaration but cannot locate its actual definition.",
+"example":"void foo(); int main(){ foo(); }",
+"causes":[
+"Function declared but never implemented",
+"Source file containing implementation not included during compilation",
+"Incorrect linking of libraries",
+"Misspelled function name between declaration and definition"
+],
+"fixes":[
+"Provide the function definition",
+"Ensure all source files are compiled together",
+"Link required libraries during compilation",
+"Check spelling of function names"
+],
+"keywords":["undefined reference"],
+"patterns":["undefined reference"]
+},
+
+{
+"error":"Expected Semicolon",
+"meaning":"The compiler expected a semicolon at the end of a statement but did not find one.",
+"example":"int x = 5\ncout << x;",
+"causes":[
+"Forgetting to terminate statements with semicolons",
+"Removing semicolons while editing code",
+"Copy-pasting incomplete code"
+],
+"fixes":[
+"Add a semicolon at the end of the statement",
+"Check the previous line when compiler reports this error",
+"Use syntax highlighting in IDEs"
+],
+"keywords":["semicolon"],
+"patterns":["expected ';'"]
+},
+
+{
+"error":"Expected Closing Brace",
+"meaning":"The compiler encountered code where a closing curly brace '}' was expected but not found.",
+"example":"int main(){ if(true){ cout<<1; }",
+"causes":[
+"Missing closing brace in functions or loops",
+"Incorrect nesting of braces",
+"Deleting braces accidentally"
+],
+"fixes":[
+"Ensure every '{' has a corresponding '}'",
+"Use automatic code formatting",
+"Check indentation structure"
+],
+"keywords":["brace"],
+"patterns":["expected '}'"]
+},
+
+{
+"error":"Expected Declaration",
+"meaning":"The compiler expected a variable or function declaration but encountered invalid syntax.",
+"example":"int = x 5;",
+"causes":[
+"Incorrect variable declaration syntax",
+"Missing type before variable name",
+"Invalid statement placement"
+],
+"fixes":[
+"Ensure variables have proper type declarations",
+"Follow correct declaration syntax",
+"Check previous lines for syntax mistakes"
+],
+"keywords":["declaration"],
+"patterns":["expected declaration"]
+},
+
+{
+"error":"Invalid Conversion",
+"meaning":"Occurs when attempting to convert between incompatible data types.",
+"example":"char* x = 5;",
+"causes":[
+"Assigning incompatible types",
+"Incorrect pointer conversions",
+"Passing wrong argument types to functions"
+],
+"fixes":[
+"Use explicit casting if appropriate",
+"Ensure variable types match",
+"Verify function parameter types"
+],
+"keywords":["invalid conversion"],
+"patterns":["invalid conversion"]
+},
+
+{
+"error":"Multiple Definition",
+"meaning":"Occurs when the same function or variable is defined multiple times during linking.",
+"example":"int x; int x;",
+"causes":[
+"Defining global variables in multiple files",
+"Duplicate function implementations",
+"Incorrect header usage"
+],
+"fixes":[
+"Use extern keyword for shared variables",
+"Ensure functions are defined only once",
+"Move definitions to source files instead of headers"
+],
+"keywords":["multiple definition"],
+"patterns":["multiple definition"]
+},
+
+{
+"error":"Segmentation Fault",
+"meaning":"The program attempted to access memory that it does not have permission to access.",
+"example":"int *p=NULL; *p=10;",
+"causes":[
+"Dereferencing null pointers",
+"Accessing memory after it has been freed",
+"Array index outside valid range"
+],
+"fixes":[
+"Ensure pointers are initialized",
+"Check array boundaries",
+"Avoid using freed memory"
+],
+"keywords":["segmentation fault"],
+"patterns":["segmentation fault","core dumped"]
+},
+
+{
+"error":"Stack Overflow",
+"meaning":"Occurs when the program uses more stack memory than available, usually due to deep or infinite recursion.",
+"example":"void f(){ f(); }",
+"causes":[
+"Infinite recursive function calls",
+"Large stack allocations",
+"Deep recursion without base condition"
+],
+"fixes":[
+"Add base conditions to recursive functions",
+"Reduce recursion depth",
+"Convert recursion to iteration if necessary"
+],
+"keywords":["stack overflow"],
+"patterns":["stack overflow"]
+},
+
+{
+"error":"Invalid Pointer",
+"meaning":"Occurs when using a pointer that does not point to a valid memory location.",
+"example":"int *p; *p=5;",
+"causes":[
+"Uninitialized pointers",
+"Pointer referencing freed memory",
+"Incorrect pointer arithmetic"
+],
+"fixes":[
+"Initialize pointers before use",
+"Use smart pointers when possible",
+"Ensure pointer references valid memory"
+],
+"keywords":["invalid pointer"],
+"patterns":["invalid pointer"]
+},
+
+{
+"error":"Memory Leak",
+"meaning":"Occurs when dynamically allocated memory is never released.",
+"example":"int* p = new int[10];",
+"causes":[
+"Forgetting to call delete",
+"Losing references to allocated memory",
+"Improper object lifecycle management"
+],
+"fixes":[
+"Use delete or delete[] appropriately",
+"Use smart pointers like unique_ptr",
+"Track allocated memory carefully"
+],
+"keywords":["memory leak"],
+"patterns":["memory leak"]
+},
+
+{
+"error":"Stack Smashing Detected",
+"meaning":"Occurs when a buffer overflow corrupts stack memory.",
+"example":"char a[5]; strcpy(a,'longstring');",
+"causes":[
+"Writing beyond buffer limits",
+"Unsafe string functions like strcpy",
+"Improper bounds checking"
+],
+"fixes":[
+"Use safer functions like strncpy",
+"Validate input sizes",
+"Check array bounds"
+],
+"keywords":["stack smashing"],
+"patterns":["stack smashing"]
+},
+
+{
+"error":"Expected Primary Expression",
+"meaning":"The compiler expected a valid expression but encountered invalid syntax.",
+"example":"int x = ;",
+"causes":[
+"Incomplete expressions",
+"Missing values in assignments",
+"Syntax mistakes"
+],
+"fixes":[
+"Complete the expression properly",
+"Provide valid operands",
+"Check syntax carefully"
+],
+"keywords":["expression"],
+"patterns":["expected primary-expression"]
+},
+
+{
+"error":"Cannot Bind Reference",
+"meaning":"Occurs when trying to bind a reference to an incompatible value.",
+"example":"int& r = 5;",
+"causes":[
+"Binding references incorrectly",
+"Using temporary values improperly"
+],
+"fixes":[
+"Bind references to valid variables",
+"Use const references if necessary"
+],
+"keywords":["reference"],
+"patterns":["cannot bind"]
+},
+
+{
+"error":"Invalid Use of Incomplete Type",
+"meaning":"Occurs when a type is used before it has been fully defined.",
+"example":"class A; A obj;",
+"causes":[
+"Forward declaration without definition",
+"Using incomplete classes"
+],
+"fixes":[
+"Provide full class definition",
+"Include required header files"
+],
+"keywords":["incomplete type"],
+"patterns":["invalid use of incomplete type"]
+},
+
+{
+"error":"Expected Identifier",
+"meaning":"Occurs when the compiler expects a variable or function name but finds something else.",
+"example":"int 123abc;",
+"causes":[
+"Invalid variable names",
+"Starting identifiers with numbers"
+],
+"fixes":[
+"Use valid naming rules",
+"Ensure identifiers start with letters or underscore"
+],
+"keywords":["identifier"],
+"patterns":["expected identifier"]
+},
+
+{
+"error":"Missing Semicolon",
+"meaning":"Statement missing ';'.",
+"example":"int x=5",
+"causes":["Missing semicolon"],
+"fixes":["Add ';'"],
+"keywords":["missing semicolon"],
+"patterns":["expected ';'","before 'cout'"]
+},
+
+{
+"error":"Compilation Error",
+"meaning":"Compiler cannot build program.",
+"example":"int x=",
+"causes":["Syntax issues"],
+"fixes":["Fix syntax"],
+"keywords":["compilation error"],
+"patterns":["compilation error"]
+},
+
+{
+"error":"Linker Error",
+"meaning":"Linking stage failed.",
+"example":"missing object file",
+"causes":["Missing libraries"],
+"fixes":["Link libraries"],
+"keywords":["linker error"],
+"patterns":["ld returned"]
+}
+
+],
+
+"java":[
+
+
+{
+"error":"NullPointerException",
+"meaning":"Object reference is null.",
+"example":"String s=null; s.length();",
+"causes":["Uninitialized object"],
+"fixes":["Initialize object"],
+"keywords":["nullpointerexception"],
+"patterns":["nullpointerexception"]
+},
+
+{
+"error":"ArrayIndexOutOfBoundsException",
+"meaning":"Array index invalid.",
+"example":"a[5]",
+"causes":["Invalid index"],
+"fixes":["Check length"],
+"keywords":["arrayindexoutofboundsexception"],
+"patterns":["index out of bounds"]
+},
+
+{
+"error":"ClassNotFoundException",
+"meaning":"JVM cannot locate class.",
+"example":"Class.forName(\"x\")",
+"causes":["Wrong classpath"],
+"fixes":["Check classpath"],
+"keywords":["classnotfoundexception"],
+"patterns":["class not found"]
+},
+
+{
+"error":"IllegalArgumentException",
+"meaning":"Thrown when a method receives an argument that is inappropriate or invalid for the expected parameter type.",
+"example":"Integer.parseInt(\"abc\")",
+"causes":[
+"Passing invalid arguments to methods",
+"Incorrect parameter ranges",
+"Improper input validation"
+],
+"fixes":[
+"Validate method arguments before passing them",
+"Ensure parameters match expected format",
+"Check documentation for valid input values"
+],
+"keywords":["illegalargumentexception"],
+"patterns":["illegalargumentexception"]
+},
+
+{
+"error":"IllegalStateException",
+"meaning":"Occurs when a method is invoked at an inappropriate time or when the object is not in the correct state.",
+"example":"Iterator.remove() before next()",
+"causes":[
+"Calling methods in incorrect order",
+"Using objects before proper initialization",
+"Incorrect object lifecycle management"
+],
+"fixes":[
+"Ensure object is properly initialized",
+"Call methods in the correct sequence",
+"Follow documented usage patterns"
+],
+"keywords":["illegalstateexception"],
+"patterns":["illegalstateexception"]
+},
+
+{
+"error":"IndexOutOfBoundsException",
+"meaning":"Occurs when accessing an index outside the valid range of a collection.",
+"example":"list.get(10)",
+"causes":[
+"Accessing elements beyond collection size",
+"Incorrect loop limits",
+"Using negative indexes"
+],
+"fixes":[
+"Check collection size before accessing elements",
+"Use bounds checking in loops",
+"Validate indexes before usage"
+],
+"keywords":["indexoutofboundsexception"],
+"patterns":["index out of bounds"]
+},
+
+{
+"error":"StringIndexOutOfBoundsException",
+"meaning":"Thrown when attempting to access a character index outside the bounds of a string.",
+"example":"\"hello\".charAt(10)",
+"causes":[
+"Incorrect string indexing",
+"Loop exceeding string length"
+],
+"fixes":[
+"Check string length using length()",
+"Validate indexes before accessing characters"
+],
+"keywords":["stringindexoutofboundsexception"],
+"patterns":["string index out of range"]
+},
+
+{
+"error":"ClassCastException",
+"meaning":"Occurs when attempting to cast an object to a type that it is not compatible with.",
+"example":"Object x=\"hello\"; Integer y=(Integer)x;",
+"causes":[
+"Invalid object casting",
+"Incorrect assumptions about object types",
+"Improper use of polymorphism"
+],
+"fixes":[
+"Check object type using instanceof before casting",
+"Avoid unnecessary type casting",
+"Ensure correct object hierarchy"
+],
+"keywords":["classcastexception"],
+"patterns":["classcastexception"]
+},
+
+{
+"error":"NumberFormatException",
+"meaning":"Thrown when attempting to convert a string to a numeric type but the string does not contain a valid number.",
+"example":"Integer.parseInt(\"abc\")",
+"causes":[
+"Invalid numeric strings",
+"User input errors",
+"Incorrect data format"
+],
+"fixes":[
+"Validate numeric input before parsing",
+"Use try-catch when converting strings to numbers",
+"Ensure strings contain valid numeric characters"
+],
+"keywords":["numberformatexception"],
+"patterns":["for input string"]
+},
+
+{
+"error":"ConcurrentModificationException",
+"meaning":"Occurs when a collection is modified while it is being iterated over.",
+"example":"for(Integer i:list){ list.remove(i); }",
+"causes":[
+"Modifying collections inside loops",
+"Concurrent thread modifications",
+"Improper iterator usage"
+],
+"fixes":[
+"Use iterator.remove() instead of modifying collection directly",
+"Use concurrent collections",
+"Avoid modifying collections while iterating"
+],
+"keywords":["concurrentmodificationexception"],
+"patterns":["concurrentmodificationexception"]
+},
+
+{
+"error":"UnsupportedOperationException",
+"meaning":"Thrown when a requested operation is not supported by the object.",
+"example":"List.of(1,2).add(3)",
+"causes":[
+"Using immutable collections",
+"Calling unsupported methods",
+"Incorrect API usage"
+],
+"fixes":[
+"Use mutable collection types",
+"Check API documentation",
+"Avoid modifying immutable objects"
+],
+"keywords":["unsupportedoperationexception"],
+"patterns":["unsupportedoperationexception"]
+},
+
+{
+"error":"FileNotFoundException",
+"meaning":"Occurs when attempting to access a file that does not exist.",
+"example":"new FileInputStream(\"missing.txt\")",
+"causes":[
+"Incorrect file path",
+"File deleted or moved",
+"Wrong working directory"
+],
+"fixes":[
+"Verify file path",
+"Ensure file exists",
+"Use absolute paths if necessary"
+],
+"keywords":["filenotfoundexception"],
+"patterns":["file not found"]
+},
+
+{
+"error":"IOException",
+"meaning":"Generic error related to input/output operations.",
+"example":"file.read()",
+"causes":[
+"File access issues",
+"Network problems",
+"Hardware failures"
+],
+"fixes":[
+"Use try-catch for IO operations",
+"Ensure file or network resource exists",
+"Handle exceptions gracefully"
+],
+"keywords":["ioexception"],
+"patterns":["ioexception"]
+},
+
+{
+"error":"ArrayStoreException",
+"meaning":"Occurs when storing the wrong type of object in an array.",
+"example":"Object[] arr = new String[5]; arr[0] = 10;",
+"causes":[
+"Storing incompatible objects in arrays",
+"Incorrect array typing"
+],
+"fixes":[
+"Ensure objects match array type",
+"Use generics where possible"
+],
+"keywords":["arraystoreexception"],
+"patterns":["arraystoreexception"]
+},
+
+{
+"error":"NegativeArraySizeException",
+"meaning":"Occurs when attempting to create an array with a negative size.",
+"example":"int[] arr = new int[-5];",
+"causes":[
+"Incorrect calculations when defining array size",
+"Invalid input values"
+],
+"fixes":[
+"Validate array size before allocation",
+"Ensure values are positive"
+],
+"keywords":["negativearraysizeexception"],
+"patterns":["negativearraysizeexception"]
+},
+
+{
+"error":"SecurityException",
+"meaning":"Occurs when a security violation is detected by the JVM.",
+"example":"System.exit(0) blocked",
+"causes":[
+"Restricted operations",
+"Security manager limitations"
+],
+"fixes":[
+"Check security policies",
+"Run program with appropriate permissions"
+],
+"keywords":["securityexception"],
+"patterns":["securityexception"]
+},
+
+{
+"error":"ArithmeticException",
+"meaning":"Occurs during illegal arithmetic operations like division by zero.",
+"example":"int x=10/0;",
+"causes":[
+"Division by zero",
+"Invalid arithmetic logic"
+],
+"fixes":[
+"Check divisor values",
+"Validate numeric operations"
+],
+"keywords":["arithmeticexception"],
+"patterns":["/ by zero"]
+},
+
+{
+"error":"OutOfMemoryError",
+"meaning":"Occurs when the JVM cannot allocate enough memory for an object.",
+"example":"new int[1000000000]",
+"causes":[
+"Excessive memory allocation",
+"Memory leaks",
+"Insufficient JVM heap size"
+],
+"fixes":[
+"Optimize memory usage",
+"Increase JVM heap size",
+"Release unused objects"
+],
+"keywords":["outofmemoryerror"],
+"patterns":["outofmemoryerror"]
+},
+
+{
+"error":"StackOverflowError",
+"meaning":"Occurs when the call stack exceeds its limit due to deep recursion.",
+"example":"void f(){ f(); }",
+"causes":[
+"Infinite recursion",
+"Missing base condition"
+],
+"fixes":[
+"Add base conditions to recursive functions",
+"Limit recursion depth"
+],
+"keywords":["stackoverflowerror"],
+"patterns":["stackoverflowerror"]
+},
+
+{
+"error":"NoSuchMethodException",
+"meaning":"Occurs when attempting to call a method that does not exist.",
+"example":"Class.getMethod(\"missingMethod\")",
+"causes":[
+"Incorrect method name",
+"Method not defined in class"
+],
+"fixes":[
+"Check method name spelling",
+"Ensure method exists"
+],
+"keywords":["nosuchmethodexception"],
+"patterns":["nosuchmethodexception"]
+},
+
+{
+"error":"NoSuchFieldException",
+"meaning":"Occurs when trying to access a field that does not exist.",
+"example":"Class.getField(\"missingField\")",
+"causes":[
+"Incorrect field name",
+"Field not declared"
+],
+"fixes":[
+"Check field names",
+"Ensure field exists in class"
+],
+"keywords":["nosuchfieldexception"],
+"patterns":["nosuchfieldexception"]
+},
+
+{
+"error":"InstantiationException",
+"meaning":"Occurs when trying to create an instance of an abstract class or interface.",
+"example":"Class.newInstance()",
+"causes":[
+"Attempting to instantiate abstract classes",
+"Incorrect reflection usage"
+],
+"fixes":[
+"Instantiate concrete classes",
+"Check class type before instantiation"
+],
+"keywords":["instantiationexception"],
+"patterns":["instantiationexception"]
+},
+
+{
+"error":"CloneNotSupportedException",
+"meaning":"Occurs when attempting to clone an object that does not implement Cloneable.",
+"example":"obj.clone()",
+"causes":[
+"Class does not implement Cloneable",
+"Incorrect cloning implementation"
+],
+"fixes":[
+"Implement Cloneable interface",
+"Override clone() properly"
+],
+"keywords":["clonenotsupportedexception"],
+"patterns":["clonenotsupportedexception"]
+}
+
+],
+
+"javascript":[
+
+{
+"error":"SyntaxError: Unexpected identifier",
+"meaning":"Occurs when JavaScript encounters a variable, keyword, or token in a place where it is not syntactically valid.",
+"example":"let x = 10\nlet y = 20",
+"causes":[
+"Missing semicolon between statements",
+"Incorrect JavaScript syntax",
+"Typing two statements on the same line without proper separators",
+"Using reserved keywords incorrectly"
+],
+"fixes":[
+"Ensure statements are properly separated with semicolons",
+"Check for syntax mistakes in the code",
+"Use proper JavaScript grammar and structure",
+"Use a linter or formatter to detect syntax issues"
+],
+"keywords":["unexpected identifier"],
+"patterns":["unexpected identifier"]
+},
+
+{
+"error":"URIError",
+"meaning":"URI malformed.",
+"example":"decodeURI('%')",
+"causes":["Invalid encoding"],
+"fixes":["Fix URI"],
+"keywords":["urierror"],
+"patterns":["malformed uri"]
+}
+
+,
+{
+"error":"TypeError: Cannot read properties of undefined",
+"meaning":"Occurs when code tries to access a property or method of a variable that is undefined.",
+"example":"let user; console.log(user.name);",
+"causes":[
+"Object not initialized before access",
+"API response missing expected fields",
+"Incorrect variable names"
+],
+"fixes":[
+"Ensure object exists before accessing properties",
+"Use optional chaining like user?.name",
+"Validate data before using it"
+],
+"keywords":["cannot read properties of undefined"],
+"patterns":["cannot read properties of undefined"]
+},
+
+{
+"error":"TypeError: Cannot read property of null",
+"meaning":"Occurs when accessing properties on a null object.",
+"example":"document.getElementById('x').innerText when element doesn't exist",
+"causes":[
+"DOM element not found",
+"Variable explicitly set to null",
+"Incorrect selectors"
+],
+"fixes":[
+"Ensure DOM elements exist",
+"Check variable before accessing properties",
+"Use condition checks"
+],
+"keywords":["cannot read property of null"],
+"patterns":["cannot read property"]
+},
+
+{
+"error":"ReferenceError: variable is not defined",
+"meaning":"Occurs when trying to use a variable that has not been declared.",
+"example":"console.log(x);",
+"causes":[
+"Variable never declared",
+"Spelling mistakes",
+"Scope issues"
+],
+"fixes":[
+"Declare variable using let, const, or var",
+"Check spelling",
+"Ensure variable exists in scope"
+],
+"keywords":["not defined"],
+"patterns":["is not defined"]
+},
+
+{
+"error":"SyntaxError: Unexpected token",
+"meaning":"Occurs when JavaScript encounters invalid syntax while parsing code.",
+"example":"const x = ;",
+"causes":[
+"Missing values",
+"Incorrect punctuation",
+"Invalid expressions"
+],
+"fixes":[
+"Check code syntax carefully",
+"Ensure assignments include values",
+"Use a linter to detect syntax errors"
+],
+"keywords":["unexpected token"],
+"patterns":["unexpected token"]
+},
+
+{
+"error":"SyntaxError: Unexpected end of input",
+"meaning":"Occurs when code ends unexpectedly due to missing brackets or parentheses.",
+"example":"if(x>5){ console.log(x)",
+"causes":[
+"Missing closing braces",
+"Incomplete expressions",
+"Broken JSON or objects"
+],
+"fixes":[
+"Check for matching braces",
+"Complete all expressions",
+"Validate JSON structures"
+],
+"keywords":["unexpected end of input"],
+"patterns":["unexpected end"]
+},
+
+{
+"error":"TypeError: Assignment to constant variable",
+"meaning":"Occurs when trying to change a variable declared with const.",
+"example":"const x = 5; x = 10;",
+"causes":[
+"Attempting reassignment of const variables",
+"Misunderstanding const behavior"
+],
+"fixes":[
+"Use let instead of const for mutable variables",
+"Avoid reassigning constants"
+],
+"keywords":["assignment to constant"],
+"patterns":["assignment to constant"]
+},
+
+{
+"error":"RangeError: Maximum call stack size exceeded",
+"meaning":"Occurs when too many nested function calls happen, usually due to infinite recursion.",
+"example":"function f(){ f(); }",
+"causes":[
+"Infinite recursion",
+"Recursive loops without termination"
+],
+"fixes":[
+"Add base conditions to recursive functions",
+"Limit recursion depth"
+],
+"keywords":["maximum call stack"],
+"patterns":["maximum call stack"]
+},
+
+{
+"error":"TypeError: x is not a function",
+"meaning":"Occurs when trying to call something as a function when it is not actually a function.",
+"example":"let x = 5; x();",
+"causes":[
+"Calling non-function variables",
+"Incorrect imports",
+"Overwriting functions"
+],
+"fixes":[
+"Check variable types",
+"Ensure correct function references",
+"Avoid overwriting function names"
+],
+"keywords":["not a function"],
+"patterns":["is not a function"]
+},
+
+{
+"error":"TypeError: Cannot set property of undefined",
+"meaning":"Occurs when trying to assign a property to an undefined object.",
+"example":"user.name = \"John\" when user is undefined",
+"causes":[
+"Object not initialized",
+"Incorrect variable order",
+"API data missing"
+],
+"fixes":[
+"Initialize objects before assignment",
+"Validate data before use"
+],
+"keywords":["cannot set property"],
+"patterns":["cannot set property"]
+},
+
+{
+"error":"TypeError: Failed to fetch",
+"meaning":"Occurs when a network request fails during fetch or API calls.",
+"example":"fetch('/api/data')",
+"causes":[
+"Server not running",
+"Incorrect URL",
+"CORS restrictions"
+],
+"fixes":[
+"Verify API endpoint",
+"Ensure server is running",
+"Check network connectivity"
+],
+"keywords":["failed to fetch"],
+"patterns":["failed to fetch"]
+},
+
+{
+"error":"SyntaxError: JSON.parse unexpected token",
+"meaning":"Occurs when parsing invalid JSON strings.",
+"example":"JSON.parse('{name:\"John\"}')",
+"causes":[
+"Invalid JSON format",
+"Missing quotes",
+"Trailing commas"
+],
+"fixes":[
+"Ensure JSON keys and values are properly quoted",
+"Validate JSON before parsing"
+],
+"keywords":["json parse"],
+"patterns":["json.parse"]
+},
+
+{
+"error":"TypeError: Cannot convert undefined or null to object",
+"meaning":"Occurs when operations expecting objects receive null or undefined.",
+"example":"Object.keys(undefined)",
+"causes":[
+"Invalid data from APIs",
+"Variables not initialized"
+],
+"fixes":[
+"Check for null before object operations",
+"Validate inputs"
+],
+"keywords":["convert undefined"],
+"patterns":["cannot convert undefined"]
+},
+
+{
+"error":"ReferenceError: require is not defined",
+"meaning":"Occurs when require() is used in environments that do not support it like browsers.",
+"example":"require('fs') in browser",
+"causes":[
+"Using Node.js syntax in browser",
+"Incorrect bundler setup"
+],
+"fixes":[
+"Use import instead",
+"Configure bundler like Webpack or Vite"
+],
+"keywords":["require not defined"],
+"patterns":["require is not defined"]
+},
+
+{
+"error":"TypeError: Illegal invocation",
+"meaning":"Occurs when a function is called with an invalid context.",
+"example":"const push = Array.prototype.push; push([1,2],3);",
+"causes":[
+"Incorrect function binding",
+"Misuse of built-in methods"
+],
+"fixes":[
+"Bind correct context using call or apply",
+"Use methods directly on objects"
+],
+"keywords":["illegal invocation"],
+"patterns":["illegal invocation"]
+},
+
+{
+"error":"TypeError: Cannot redefine property",
+"meaning":"Occurs when trying to redefine a non-configurable property.",
+"example":"Object.defineProperty(obj,'x',{configurable:false})",
+"causes":[
+"Modifying locked object properties",
+"Incorrect use of Object.defineProperty"
+],
+"fixes":[
+"Avoid redefining non-configurable properties",
+"Review object property descriptors"
+],
+"keywords":["cannot redefine property"],
+"patterns":["cannot redefine property"]
+},
+
+{
+"error":"TypeError: Cannot assign to read only property",
+"meaning":"Occurs when attempting to modify a read-only property.",
+"example":"Object.freeze(obj); obj.x=5;",
+"causes":[
+"Frozen objects",
+"Immutable structures"
+],
+"fixes":[
+"Remove Object.freeze if mutation required",
+"Use copies instead"
+],
+"keywords":["read only property"],
+"patterns":["read only property"]
+},
+
+{
+"error":"ReferenceError: document is not defined",
+"meaning":"Occurs when DOM objects are used outside browser environments.",
+"example":"document.querySelector() in Node.js",
+"causes":[
+"Running browser code in Node",
+"Incorrect runtime environment"
+],
+"fixes":[
+"Run code in browser",
+"Use DOM libraries if needed"
+],
+"keywords":["document is not defined"],
+"patterns":["document is not defined"]
+},
+
+{
+"error":"TypeError: Cannot destructure property of undefined",
+"meaning":"Occurs when destructuring from an undefined object.",
+"example":"const {name} = user;",
+"causes":[
+"Undefined objects",
+"Incorrect API responses"
+],
+"fixes":[
+"Provide default values",
+"Check objects before destructuring"
+],
+"keywords":["cannot destructure"],
+"patterns":["cannot destructure"]
+},
+
+{
+"error":"Error: NetworkError",
+"meaning":"Occurs when network communication fails during requests.",
+"example":"fetch('api')",
+"causes":[
+"Server offline",
+"Invalid URLs",
+"Firewall issues"
+],
+"fixes":[
+"Check server availability",
+"Validate URLs",
+"Ensure internet connection"
+],
+"keywords":["networkerror"],
+"patterns":["networkerror"]
+},
+
+{
+"error":"TypeError: Promise rejection",
+"meaning":"Occurs when a promise fails without proper error handling.",
+"example":"Promise.reject('error')",
+"causes":[
+"Unhandled promise rejections",
+"Async errors"
+],
+"fixes":[
+"Use catch() for promises",
+"Wrap async code with try/catch"
+],
+"keywords":["promise rejection"],
+"patterns":["unhandled promise"]
+}
+
+]
+
+}
